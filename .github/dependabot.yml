@@ -1,21 +1,30 @@
 version: 2
 
 updates:
-  - package-ecosystem: "gomod"
-    directory: "/"
-    target-branch: "v2.45.0"
-    schedule:
-      interval: "weekly"
 
   - package-ecosystem: "gomod"
     directory: "/"
     target-branch: "v2.45.1"
     schedule:
-      interval: "weekly"
+      interval: "daily"
+    groups:
+			# All patch updates together, may be merged when CI is green.
+			patch-updates:
+				update-types: [ "patch" ]
+			# All minor updates together. Requires green CI + manual check.
+			minor-updates:
+				update-types: [ "minor" ]
 
   - package-ecosystem: "gomod"
     directory: "/"
     target-branch: "v2.46.1"
     schedule:
-      interval: "weekly"
+      interval: "daily"
+    groups:
+			# All patch updates together, may be merged when CI is green.
+			patch-updates:
+				update-types: [ "patch" ]
+			# All minor updates together. Requires green CI + manual check.
+			minor-updates:
+				update-types: [ "minor" ]
   
